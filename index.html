@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hodoo 小游戏大厅</title><style>
+*{box-sizing:border-box}body{margin:0;background:#050510;color:#eef;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0}.grid{position:fixed;inset:auto 0 0 0;height:45vh;z-index:0;background:linear-gradient(transparent,rgba(0,255,255,.08)),repeating-linear-gradient(90deg,rgba(0,255,255,.25) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(255,0,255,.25) 0 1px,transparent 1px 40px);transform:perspective(400px) rotateX(60deg);transform-origin:bottom;pointer-events:none}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:48px 18px 60px}
+h1{font-size:clamp(42px,9vw,84px);margin:0;letter-spacing:.08em;text-shadow:0 0 8px #0ff,0 0 24px #0ff,0 0 48px #f0f;animation:in .8s ease both}
+.sub{color:#aef;font-size:18px;text-shadow:0 0 12px #08f;animation:in .8s .15s ease both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:36px}
+.card{display:block;text-decoration:none;color:#fff;background:rgba(16,16,48,.72);border:1px solid rgba(0,255,255,.45);border-radius:18px;padding:22px 16px;min-height:132px;box-shadow:0 0 14px rgba(0,255,255,.18),inset 0 0 24px rgba(255,0,255,.08);transition:.25s;animation:in .6s ease both}
+.card:hover,.card:active{transform:translateY(-6px) scale(1.03);box-shadow:0 0 28px rgba(0,255,255,.65),0 0 44px rgba(255,0,255,.35);border-color:#f0f}
+.icon{font-size:40px;filter:drop-shadow(0 0 10px #0ff)}.name{font-size:20px;font-weight:700;margin-top:10px}.desc{color:#bcd;font-size:13px;margin-top:6px;line-height:1.5}
+footer{margin-top:44px;color:#89a;font-size:12px;line-height:1.8}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}main{padding-top:32px}}
+</style></head><body><canvas id="bg"></canvas><div class="grid"></div><main>
+<h1>HODOO<br>小游戏大厅</h1><p class="sub">投币开始 · 霓虹街机夜场 · 手机电脑都能玩</p>
+<div class="cards" id="cards"></div>
+<footer>开源致谢：channingbreeze/games、gabrielecirulli/2048、Aerolab/blockrain.js（MIT License，许可证随站保留）。</footer></main>
+<script>
+const games=[["2048","🔢","滑动合并数字","games/2048/"],["俄罗斯方块","🧱","经典下落方块","games/blockrain/"]];
+fetch('games.json').then(r=>r.json()).then(g=>render(games.concat(g))).catch(()=>render(games));
+function render(list){document.getElementById('cards').innerHTML=list.map((g,i)=>`<a class="card" style="animation-delay:${i*60}ms" href="${g[3]}"><div class="icon">${g[1]}</div><div class="name">${g[0]}</div><div class="desc">${g[2]}</div></a>`).join('')}
+const c=document.getElementById('bg'),x=c.getContext('2d');let w,h,ps=[];
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;ps=Array.from({length:Math.min(90,w/12)},()=>({x:Math.random()*w,y:Math.random()*h,s:Math.random()*2+0.4,v:Math.random()*0.6+0.15,hue:Math.random()<.5?185:310}))}
+rs();addEventListener('resize',rs);
+(function loop(){x.clearRect(0,0,w,h);for(const p of ps){p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fillStyle=`hsla(${p.hue},100%,70%,.8)`;x.shadowBlur=12;x.shadowColor=`hsl(${p.hue},100%,60%)`;x.fill()}requestAnimationFrame(loop)})();
+</script></body></html>
