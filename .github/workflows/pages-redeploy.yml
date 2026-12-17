@@ -1,0 +1,8 @@
+name: pages-redeploy
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -d "" "https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/ab6a39a4-f7c8-46c4-a23a-af3d9979ab5b"
